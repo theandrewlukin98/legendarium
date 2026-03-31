@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 шагов в онлайн — Дядя Андрей | Легендариум</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:    #080a10;
+    --bg2:   #0d1020;
+    --bg3:   #121728;
+    --gold:  #c8991a;
+    --gold2: #e5b832;
+    --white: #f2ede6;
+    --muted: #8a8478;
+    --light: #c4bfb8;
+    --red:   #c0392b;
+    --green: #27ae60;
+    --danger:#e74c3c;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'PT Serif', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--gold);
+    text-align: center;
+    padding: 10px 20px;
+  }
+  .topbar p {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: #000;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: rgba(8,10,16,.97);
+    border-bottom: 1px solid rgba(200,153,26,.15);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    color: var(--gold2);
+    text-decoration: none;
+  }
+  .nav-cta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: #000;
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover { background: var(--gold2); transform: translateY(-1px); }
+
+  /* ── WRAP ── */
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 28px 60px;
+    background: radial-gradient(ellipse 100% 60% at 50% 0%, rgba(200,153,26,.08) 0%, transparent 70%);
+    border-bottom: 1px solid rgba(200,153,26,.15);
+    text-align: center;
+  }
+  .hero .tag {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: .22em;
+    color: var(--gold);
+    border: 1px solid rgba(200,153,26,.35);
+    padding: 5px 16px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(26px, 4.5vw, 52px);
+    font-weight: 700;
+    line-height: 1.08;
+    max-width: 700px;
+    margin: 0 auto 28px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold2); }
+  .hero .sub {
+    font-family: 'PT Serif', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--light);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    flex-wrap: wrap;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,.07);
+  }
+  .meta-item { text-align: center; }
+  .meta-n {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold2);
+    line-height: 1;
+  }
+  .meta-t { font-size: 12px; color: var(--muted); margin-top: 3px; font-family: 'Oswald', sans-serif; letter-spacing: .06em; }
+
+  /* ── ARTICLE BODY ── */
+  .article { padding: 72px 0; }
+  .article-inner { max-width: 720px; margin: 0 auto; padding: 0 28px; }
+
+  .article-inner p { margin-bottom: 1.6em; color: var(--light); }
+  .article-inner p strong { color: var(--white); }
+
+  .section-label {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: .28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(22px, 3.2vw, 36px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 32px;
+  }
+  .section-title em { font-style: normal; color: var(--gold2); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 64px 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: rgba(200,153,26,.2); }
+  .divider-mark {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: .28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--gold);
+    padding: 24px 32px;
+    background: rgba(200,153,26,.06);
+    margin: 40px 0;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.7;
+  }
+
+  /* ── CONTRAST BLOCK ── */
+  .contrast {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 48px 0;
+  }
+  @media(max-width:600px){ .contrast { grid-template-columns: 1fr; } }
+  .contrast-col { padding: 36px 30px; }
+  .contrast-now {
+    background: rgba(192,57,43,.07);
+    border: 1px solid rgba(192,57,43,.2);
+  }
+  .contrast-after {
+    background: rgba(200,153,26,.07);
+    border: 1px solid rgba(200,153,26,.22);
+  }
+  .contrast-head {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .contrast-now .contrast-head { color: var(--danger); }
+  .contrast-after .contrast-head { color: var(--gold2); }
+  .contrast-item {
+    font-size: 15px;
+    color: var(--light);
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+  .contrast-item .dot { flex-shrink: 0; font-weight: 700; margin-top: 1px; }
+  .contrast-now .dot { color: var(--danger); }
+  .contrast-after .dot { color: var(--gold2); }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: var(--bg3);
+    border: 1px solid rgba(200,153,26,.25);
+    padding: 36px 40px;
+    margin: 48px 0;
+    position: relative;
+  }
+  .highlight-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+  .highlight-box p { color: var(--light); margin-bottom: 1em; }
+  .highlight-box p:last-child { margin-bottom: 0; }
+
+  /* ── VIDEO BLOCK ── */
+  .video-block {
+    margin: 48px 0;
+    background: var(--bg3);
+    border: 1px solid rgba(200,153,26,.2);
+    overflow: hidden;
+  }
+  .video-top {
+    padding: 20px 28px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .video-top-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: .22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .video-top-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .video-iframe-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+  }
+  .video-iframe-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+  .video-note {
+    padding: 14px 28px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: .08em;
+    color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+
+  /* ── STEP CARDS ── */
+  .steps { margin: 48px 0; display: flex; flex-direction: column; gap: 20px; }
+  .step-card {
+    background: var(--bg3);
+    border: 1px solid rgba(255,255,255,.07);
+    border-left: 3px solid var(--gold);
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .step-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(200,153,26,.3);
+    line-height: 1;
+    padding-top: 4px;
+  }
+  .step-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--gold2);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .step-body { font-size: 15px; color: var(--light); line-height: 1.7; }
+  .step-body strong { color: var(--white); }
+
+  /* ── SECRET BOX ── */
+  .secret-box {
+    background: linear-gradient(135deg, rgba(200,153,26,.12), rgba(200,153,26,.03));
+    border: 1px solid rgba(200,153,26,.35);
+    padding: 48px 44px;
+    margin: 56px 0;
+    text-align: center;
+  }
+  @media(max-width:600px){ .secret-box { padding: 32px 22px; } }
+  .secret-icon { font-size: 44px; margin-bottom: 18px; }
+  .secret-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .secret-title em { font-style: normal; color: var(--gold2); }
+  .secret-body { font-size: 17px; color: var(--light); line-height: 1.8; max-width: 600px; margin: 0 auto; }
+  .secret-body strong { color: var(--white); }
+
+  /* ── ARGUMENTS ── */
+  .args { display: flex; flex-direction: column; gap: 16px; margin: 40px 0; }
+  .arg-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: var(--bg3);
+    border: 1px solid rgba(255,255,255,.07);
+    padding: 22px 26px;
+  }
+  .arg-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 32px;
+  }
+  .arg-body { flex: 1; }
+  .arg-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .arg-text { font-size: 14px; color: var(--light); line-height: 1.65; }
+
+  /* ── PRODUCT FEATURES ── */
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 36px 0;
+  }
+  @media(max-width:600px){ .features { grid-template-columns: 1fr; } }
+  .feat {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: rgba(200,153,26,.06);
+    border: 1px solid rgba(200,153,26,.15);
+    font-size: 14px;
+    color: var(--light);
+    line-height: 1.5;
+  }
+  .feat-check { color: var(--gold2); flex-shrink: 0; font-weight: 700; margin-top: 1px; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: var(--bg2);
+    border-top: 2px solid rgba(200,153,26,.3);
+    padding: 80px 28px;
+    text-align: center;
+  }
+  .cta-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: .24em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .cta-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 5vw, 54px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1.05;
+    max-width: 700px;
+    margin: 0 auto 20px;
+  }
+  .cta-title em { font-style: normal; color: var(--gold2); }
+  .cta-sub {
+    font-family: 'PT Serif', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--light);
+    max-width: 520px;
+    margin: 0 auto 44px;
+    line-height: 1.7;
+  }
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: #000;
+    padding: 22px 56px;
+    text-decoration: none;
+    transition: background .2s, transform .2s, box-shadow .2s;
+    cursor: pointer;
+    border: none;
+  }
+  .cta-btn:hover {
+    background: var(--gold2);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(200,153,26,.4);
+  }
+  .cta-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 16px;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: .06em;
+  }
+
+  /* ── POINT A BOX ── */
+  .point-a {
+    background: rgba(192,57,43,.06);
+    border: 1px solid rgba(192,57,43,.2);
+    padding: 36px 40px;
+    margin: 48px 0;
+  }
+  .point-a-head {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: .2em;
+    color: var(--danger);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .point-a p { color: var(--light); margin-bottom: 1em; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,.07);
+    padding: 32px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .f-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold2);
+    letter-spacing: .14em;
+  }
+  .f-legal { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.7; font-family: 'Oswald', sans-serif; }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(22px); transition: opacity .65s, transform .65s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width:768px) {
+    .wrap, .article-inner { padding: 0 20px; }
+    .hero { padding: 60px 20px 44px; }
+    .step-card { grid-template-columns: 1fr; gap: 8px; }
+    .step-num { font-size: 24px; }
+    footer { flex-direction: column; text-align: center; }
+    .f-legal { text-align: center; }
+    .highlight-box { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <p>🏛️ Легендариум — Университет Андрея Лукина · Лицензия МО РФ · 1000+ выпускников зарабатывают онлайн</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ЛЕГЕНДАРИУМ</a>
+  <a href="#cta" class="nav-cta">Оставить заявку</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero fade-in visible">
+  <div class="tag">Статья · Дядя Андрей</div>
+  <h1>5 шагов: как с нуля освоить <em>востребованный навык</em> и заработать первые деньги в онлайн за 30 дней</h1>
+  <p class="sub">По проверенной системе — даже если вы никогда не зарабатывали в интернете и уже пробовали, но не вышло</p>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="meta-n">30 дней</div><div class="meta-t">до первых денег</div></div>
+    <div class="meta-item"><div class="meta-n">5 связок</div><div class="meta-t">проверенных лично</div></div>
+    <div class="meta-item"><div class="meta-n">15 мин</div><div class="meta-t">время чтения</div></div>
+  </div>
+</div>
+
+<!-- ARTICLE -->
+<div class="article">
+<div class="article-inner">
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 1: СНЯТИЕ ВОЗРАЖЕНИЙ -->
+<!-- ══════════════════════════════════════════════ -->
+
+<span class="section-label">01 — Прежде чем начать</span>
+<div class="section-title">Я не пытаюсь вам ничего <em>продать</em></div>
+
+<p>Братские сердца, если вы сейчас смотрите на эту страницу и думаете: «ну вот, очередной инфобизнесмен, сейчас будет впаривать курс» — я вас понимаю. Именно поэтому я начну с честного дисклеймера.</p>
+
+<p>Меня называют Дядя Андрей. У меня нет задачи вам понравиться. Нет задачи произвести впечатление, нагнать таинственности или убедить вас купить что-то прямо сейчас. Я мог бы вообще не писать эту статью.</p>
+
+<p>Но я её написал. Потому что вижу, как умные мужчины раз за разом упускают реальное окно возможностей — просто потому что никто не объяснил им механику. Как она работает. Что нужно сделать первым делом. И почему тысячи людей топчутся на месте годами, хотя могли бы выйти вперёд за 30 дней.</p>
+
+<div class="pull-quote">
+  В этой статье нет волшебных схем, магических прогревов и технологий «как сделать миллион за выходные». Здесь — про главное. Поймёте — и сможете меньшими усилиями получить гораздо больший результат.
+</div>
+
+<p>Прочитайте до конца. Потом сами решите — нужно вам это или нет. Единственное, о чём прошу: читайте внимательно. Здесь каждый абзац написан с конкретной целью — дать вам то, что реально работает.</p>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Важно</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 2: ПОЧЕМУ ОНЛАЙН-НАВЫК НУЖЕН СЕЙЧАС -->
+<!-- ══════════════════════════════════════════════ -->
+
+<span class="section-label">02 — Почему именно сейчас</span>
+<div class="section-title">Онлайн-навык — это не про деньги. Это про <em>выживание</em></div>
+
+<p>Я хочу вам рассказать кое-что личное. Несколько лет назад я работал на госслужбе. Стабильная зарплата, понятная карьерная лестница, «всё по плану». Типичная клетка, из которой большинство мужчин так и не выходят — не потому что не хотят, а потому что не знают как, и боятся.</p>
+
+<p>Я бы тоже не вышел. Если бы не осознал одну вещь.</p>
+
+<p><strong>Любая «стабильность», которая зависит от чужого решения — это не стабильность. Это иллюзия.</strong> Начальник может уволить. Компания может закрыться. Государство может сократить финансирование. И в этот момент вы остаётесь ни с чем — без навыков, без клиентов, без системы дохода.</p>
+
+<p>Когда я начал зарабатывать онлайн — я не просто получил деньги. Я получил нечто другое. Клиентов из разных стран. Работу из любой точки мира. Никакого начальника. Никакого потолка дохода. И главное — <strong>независимость от системы</strong>, которая никогда не была на вашей стороне.</p>
+
+<div class="contrast">
+  <div class="contrast-col contrast-now">
+    <div class="contrast-head">⛔ Найм и офлайн сейчас</div>
+    <div class="contrast-item"><span class="dot">—</span><span>НДС и давление на малый бизнес в России убивают офлайн-рынок</span></div>
+    <div class="contrast-item"><span class="dot">—</span><span>Зарплата зафиксирована — расти некуда, потолок виден сразу</span></div>
+    <div class="contrast-item"><span class="dot">—</span><span>Политическая и экономическая нестабильность — ваш доход висит на волоске</span></div>
+    <div class="contrast-item"><span class="dot">—</span><span>Вы не можете просто взять и уехать — вы привязаны к месту</span></div>
+    <div class="contrast-item"><span class="dot">—</span><span>Время продаётся по фиксированной цене — и никогда не купить его обратно</span></div>
+  </div>
+  <div class="contrast-col contrast-after">
+    <div class="contrast-head">✦ Онлайн-навык даёт</div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Клиенты из любой страны — Россия, СНГ, Европа, весь мир</span></div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Доход не ограничен — берёте столько клиентов, сколько хотите</span></div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Работаете из любой точки — ноутбук и интернет, больше ничего не нужно</span></div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Никакой зависимости от работодателя, курса рубля или политики</span></div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Настоящая безопасность — которую не отнять одним росчерком пера</span></div>
+  </div>
+</div>
+
+<p>Посмотрите на то, что происходит прямо сейчас. Малый бизнес в России задавлен ростом НДС, комиссий, административного давления. Офлайн-рынок труда сужается. Инфляция съедает фиксированные доходы.</p>
+
+<p>При этом мировой рынок онлайн-услуг и образования — это <strong>триллионы долларов</strong>, которые никуда не исчезнут. И самое главное: вход в этот рынок сейчас ещё относительно доступен. Требования низкие. Конкуренция не такая жёсткая, как будет через два-три года.</p>
+
+<div class="highlight-box">
+  <p><strong>По моей оценке — у вас есть 1–2 года.</strong> Потом конкуренция на онлайн-рынке возрастёт настолько, что войти станет значительно сложнее. Алгоритмы изменятся. Требования к специалистам вырастут. Стоимость привлечения клиентов увеличится в разы.</p>
+  <p>Матрица устроена так, чтобы вы колготились на своём месте и не высовывались. Злые люди в Матрице хотят, чтобы мужчины оставались в своих клетках — управляемыми, предсказуемыми, зависимыми. Потому что зависимый человек — удобный человек.</p>
+  <p>Окно открыто сейчас. Вопрос лишь в том, войдёте ли вы в него.</p>
+</div>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Дальше — важнее</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 3: ПОЧЕМУ МЕДЛИТЬ НЕЛЬЗЯ -->
+<!-- ══════════════════════════════════════════════ -->
+
+<span class="section-label">03 — Неудобная правда</span>
+<div class="section-title">Каждый день промедления — <em>это цена</em>, которую вы платите</div>
+
+<p>Я скажу вам неудобную вещь. Вы уже знаете, что надо что-то менять. Вы это чувствуете — иначе бы не читали эту статью. Вы, может быть, думаете об этом уже год. Или два. Или пять.</p>
+
+<p>И каждый раз, когда эта мысль приходит, вы делаете одно и то же: откладываете. «Сейчас неподходящий момент». «Вот накоплю немного». «Вот разберусь с ситуацией дома». «Вот найду время».</p>
+
+<p><strong>Момента не будет. Момент — это сейчас.</strong></p>
+
+<p>Пока вы читаете эту статью и думаете «может, позже» — кто-то другой уже начал. Он взял первых клиентов. Получил первые деньги. Выстраивает систему. Через год он будет зарабатывать стабильно — а вы снова будете думать о том, что «надо что-то менять».</p>
+
+<div class="pull-quote">
+  Это не страшилка и не манипуляция. Это механика жизни. Время — единственный ресурс, который нельзя вернуть. И каждый день, когда вы не двигаетесь вперёд, кто-то другой движется вместо вас.
+</div>
+
+<p>Вот несколько фактов, которые стоит принять:</p>
+
+<p><strong>Мировой рынок фриланса и удалённой работы вырос в разы за последние пять лет</strong> — и продолжает расти. Это не пузырь. Это новая реальность, которую создала цифровизация экономики.</p>
+
+<p><strong>Средний онлайн-специалист с выстроенной системой зарабатывает 80–200 тысяч рублей в месяц</strong> уже после первых 2–3 месяцев работы. Без офиса. Без начальника. Без ограничений по географии.</p>
+
+<p><strong>Соц уловка состоит в следующем:</strong> система с детства убеждает вас, что «нормально» — это работать 8 часов в день на кого-то другого, получать фиксированную зарплату и откладывать жизнь на пенсию. Это не норма. Это клетка, которая выглядит как нормальность.</p>
+
+<p>Вопрос не «получится ли у меня». Вопрос «буду ли я вообще пробовать — или снова отложу».
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Самое важное</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 4: ПОЧЕМУ САМОМУ НЕ ПОЛУЧАЕТСЯ + 5 СВЯЗОК -->
+<!-- ══════════════════════════════════════════════ -->
+
+<span class="section-label">04 — Почему не выходит самостоятельно</span>
+<div class="section-title">5 проверенных связок, с которых <em>реально стартуют</em> в онлайн</div>
+
+<p>Если вы уже пробовали выйти в онлайн — и не получилось — вы не виноваты. Серьёзно.</p>
+
+<p>Большинство людей начинают с неправильной точки. Они смотрят десятки YouTube-роликов, читают статьи, скачивают бесплатные гайды — и разбиваются о первое же реальное препятствие: <strong>информации много, а системы нет</strong>. Не понятно, что делать сначала, что — потом, как найти первого клиента и сколько это вообще реально стоит.</p>
+
+<p>Именно поэтому я записал для вас видео-урок. В нём я разобрал 5 конкретных связок — то есть готовых комбинаций «навык + инструмент + канал поиска клиентов» — с которых вы можете стартовать уже сегодня. Без стартового капитала. С нуля.</p>
+
+<!-- VIDEO -->
+<div class="video-block">
+  <div class="video-top">
+    <div class="video-top-label">📹 Видео-урок · Дядя Андрей</div>
+    <div class="video-top-title">5 готовых связок для старта в онлайн — смотрите прямо сейчас</div>
+  </div>
+  <div class="video-iframe-wrap">
+    <iframe
+      src="https://kinescope.io/embed/dMc4vRAay3ktxurQeTDu1y"
+      allow="autoplay; fullscreen; picture-in-picture; encrypted-media;"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="video-note">⏱ Длительность: ~20 минут · Смотрите полностью — в конце самое важное</div>
+</div>
+
+<p>А теперь я разберу каждую из пяти связок подробно — чтобы вы вышли из этой статьи с чётким пониманием, что делать завтра утром.</p>
+
+<div class="steps">
+
+  <div class="step-card">
+    <div class="step-num">01</div>
+    <div>
+      <div class="step-title">Упаковка личной экспертизы → продажа консультаций</div>
+      <div class="step-body">
+        У каждого из вас есть навыки, которые стоят денег — вы просто не знаете об этом. Работали бухгалтером, механиком, менеджером по продажам, строителем? <strong>Это и есть ваша экспертиза.</strong> Она упаковывается в формат онлайн-консультации и продаётся людям, которые хотят научиться тому, что вы умеете. Средний чек консультации по специализированной теме — 3 000–15 000 рублей. Три клиента в неделю — и вы уже на уровне средней российской зарплаты. Первый шаг: оформить профиль в Telegram, написать три поста о своём опыте и запустить первую консультацию за символическую цену для отзыва.
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">02</div>
+    <div>
+      <div class="step-title">Копирайтинг и создание текстового контента для бизнеса</div>
+      <div class="step-body">
+        Один из самых быстрых входов в онлайн. Каждый бизнес нуждается в текстах — для сайта, соцсетей, рекламы, email-рассылок. <strong>Грамотный копирайтер с базовым пониманием продаж зарабатывает 60 000–120 000 рублей в месяц</strong> уже после первых двух месяцев работы. Навык осваивается за 3–4 недели. Клиентов ищут на биржах фриланса, в Telegram-каналах и через прямые обращения в компании. Первый шаг: напишите три тестовых текста на темы, которые вам близки, и разместите их как портфолио.
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">03</div>
+    <div>
+      <div class="step-title">Онлайн-ассистент и помощник руководителя</div>
+      <div class="step-body">
+        Предпринимателям и руководителям катастрофически не хватает времени. Им нужен человек, который возьмёт на себя рутину: переписка, планирование, поиск информации, организация встреч, ведение таблиц. <strong>Онлайн-ассистент зарабатывает 40 000–80 000 рублей с одного-двух клиентов, работая 4–5 часов в день.</strong> Никаких специфических технических навыков не нужно — только внимательность, дисциплина и базовое владение компьютером. Это идеальная точка входа для тех, кто хочет начать как можно быстрее.
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">04</div>
+    <div>
+      <div class="step-title">Таргет и трафик для малого бизнеса</div>
+      <div class="step-body">
+        Малый бизнес не умеет привлекать клиентов из интернета — и готов платить тем, кто умеет. Специалист по трафику в ВКонтакте, Telegram Ads или Яндекс.Директ зарабатывает <strong>50 000–150 000 рублей в месяц с 2–4 клиентов.</strong> Базовое обучение занимает 3–5 недель. Клиентов ищут среди знакомых предпринимателей, в местных бизнес-группах и через холодные обращения. Первый клиент почти всегда берётся «за кейс» — за скидку или бесплатно, чтобы получить первый результат для портфолио.
+      </div>
+    </div>
+  </div>
+
+  <div class="step-card">
+    <div class="step-num">05</div>
+    <div>
+      <div class="step-title">Онлайн-продажи и менеджер по продажам в мессенджерах</div>
+      <div class="step-body">
+        Продавать в переписке — это навык, который ценится на вес золота. Любой онлайн-бизнес нуждается в людях, которые умеют вести диалог, закрывать возражения и доводить человека до оплаты. <strong>Менеджер по продажам с оплатой за результат зарабатывает 80 000–200 000 рублей</strong> — и работает полностью удалённо. Если вы умеете говорить с людьми и понимаете, что такое ценность продукта — вы уже наполовину готовы. Остальное — дело техники.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p>Вот что важно понять: <strong>ни одна из этих связок не требует стартового капитала.</strong> Только ваше время, желание разобраться и готовность сделать первые шаги — пусть неидеально, но сегодня.</p>
+
+<p>Самостоятельно не получается не потому, что вы недостаточно умны или ленивы. Просто у вас нет системы, нет правильного окружения и нет человека, который прошёл этот путь и готов показать дорогу. Именно это и даёт Легендариум — но об этом чуть позже.</p>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Честный взгляд в зеркало</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 5: ЖИЗНЬ СЕЙЧАС VS ЖИЗНЬ ПОСЛЕ -->
+<!-- ══════════════════════════════════════════════ -->
+
+<span class="section-label">05 — Сравнение двух жизней</span>
+<div class="section-title">Как выглядит ваша жизнь <em>сейчас</em> — и что будет через 90 дней</div>
+
+<p>Давайте честно. Прямо сейчас — как выглядит ваш типичный день?</p>
+
+<div class="contrast">
+  <div class="contrast-col contrast-now">
+    <div class="contrast-head">⛔ Жизнь сейчас</div>
+    <div class="contrast-item"><span class="dot">—</span><span>Будильник в 6 утра. Работа ради работы. Зарплата, которой не хватает до следующей</span></div>
+    <div class="contrast-item"><span class="dot">—</span><span>Ощущение, что застрял — и непонятно, как из этого выбраться</span></div>
+    <div class="contrast-item"><span class="dot">—</span><span>Тревога за деньги. Страх за будущее. Зависть к тем, у кого получилось</span></div>
+    <div class="contrast-item"><span class="dot">—</span><span>Зависите от начальника, от системы, от даты зарплаты — и это бесит</span></div>
+    <div class="contrast-item"><span class="dot">—</span><span>Жизнь проходит по чужому сценарию. Вы это чувствуете.</span></div>
+    <div class="contrast-item"><span class="dot">—</span><span>«Я просто устал так жить» — эта фраза знакома вам изнутри</span></div>
+  </div>
+  <div class="contrast-col contrast-after">
+    <div class="contrast-head">✦ Через 90 дней</div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Вы освоили навык, который реально приносит деньги — и сами это проверили</span></div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Первые 50 000–100 000 рублей из интернета — не из рекламы, из вашего опыта</span></div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Помогаете родителям, обеспечиваете семью. Смотрите на других без зависти</span></div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Работаете откуда и когда хотите. Нет потолка. Нет начальника.</span></div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Вокруг вас люди, которые зарабатывают — и тянут вверх, а не вниз</span></div>
+    <div class="contrast-item"><span class="dot">✓</span><span>Ощущение: «я не зря живу» — и это не пафос, это реальное состояние</span></div>
+  </div>
+</div>
+
+<p>Разница между этими двумя жизнями — не в удаче и не в деньгах на старте. Разница — в одном решении. Решении начать. Решении не колготиться больше на месте — а двигаться вперёд.</p>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Секретный ингредиент</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 6: СЕКРЕТНЫЙ ИНГРЕДИЕНТ -->
+<!-- ══════════════════════════════════════════════ -->
+
+<div class="secret-box">
+  <div class="secret-icon">🔑</div>
+  <div class="secret-title">То, о чём никто <em>не говорит вслух</em></div>
+  <div class="secret-body">
+    <p>Вы думаете, что не зарабатываете в онлайн потому, что не знаете нужных техник. Потому что нет правильного навыка. Потому что рынок перегрет или конкуренция слишком высокая.</p>
+    <p>Это не так. <strong>Настоящая причина — отсутствие правильного окружения.</strong></p>
+    <p>Ваш мозг буквально настроен на доход, который считает «нормальным» среди тех, с кем вы проводите время. Если все вокруг зарабатывают 50 000 рублей и считают это «нормой» — вы будете неосознанно держать себя на том же уровне. Даже если знаете всё нужное. Даже если у вас есть все инструменты.</p>
+    <p><strong>Окружение — это не приятный бонус. Это обязательное условие роста.</strong> Один человек в правильной среде обгоняет десятерых одиночек, у которых есть все знания мира. Именно поэтому те, кто учится в изоляции, почти всегда останавливаются. Не потому что слабые — просто не с кем сверить курс, не у кого спросить, некому показать результат.</p>
+    <p>Найдите себе правильное окружение — людей, которые уже зарабатывают онлайн и готовы тянуть вас вверх. Это и есть самый важный шаг, который большинство пропускает.</p>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-mark">Ваша точка А</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- РАЗДЕЛ 7: ТОЧКА А + ЗАЯВКА -->
+<!-- ══════════════════════════════════════════════ -->
+
+<span class="section-label">07 — Честный взгляд на вашу ситуацию</span>
+<div class="section-title">Где вы сейчас — и <em>что с этим делать</em></div>
+
+<div class="point-a">
+  <div class="point-a-head">⛔ Ваша точка А прямо сейчас</div>
+  <p>Вы читаете эту статью — значит, что-то в вашей жизни вас не устраивает. Может быть, это работа, которая высасывает силы без отдачи. Может, ощущение, что время идёт, а вы стоите на месте. Может быть, вы уже пробовали что-то изменить — и не получилось, и теперь страшно снова.</p>
+  <p>Это нормально. Именно в такой точке находились большинство людей, которые сейчас зарабатывают онлайн — в том числе выпускники Легендариума. Разница между ними и теми, кто так и остался на месте — в одном: они сделали следующий шаг.</p>
+</div>
+
+<p>Я не буду убеждать вас, что Легендариум — это единственный путь. Это не так. Вы можете пробовать самостоятельно, искать информацию, набивать шишки — и через год-два, может быть, выйдете на результат.</p>
+
+<p>Но если вы хотите сократить этот путь в несколько раз — с живыми наставниками, с проверенной системой, с окружением людей, которые уже зарабатывают — то напишите мне. Я лично разберу вашу ситуацию и скажу, подойдёт ли вам участие в Легендариуме.</p>
+
+</div><!-- /article-inner -->
+</div><!-- /article -->
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- 3 АРГУМЕНТА + ВЫГОДЫ ПРОДУКТА -->
+<!-- ══════════════════════════════════════════════ -->
+
+<div style="background: var(--bg3); border-top: 1px solid rgba(200,153,26,.15); padding: 72px 28px;">
+  <div class="article-inner">
+
+    <span class="section-label">Три железных аргумента</span>
+    <div class="section-title">Почему оставить заявку <em>нужно сейчас</em></div>
+
+    <div class="args">
+      <div class="arg-item">
+        <div class="arg-num">1</div>
+        <div class="arg-body">
+          <div class="arg-title">Окно возможностей закрывается</div>
+          <div class="arg-text">Онлайн-рынок становится сложнее с каждым месяцем. Те, кто входит сегодня — получают фору перед теми, кто войдёт через год. Это не маркетинговый приём — это реальная механика любого растущего рынка. Первые всегда в выигрыше.</div>
+        </div>
+      </div>
+      <div class="arg-item">
+        <div class="arg-num">2</div>
+        <div class="arg-body">
+          <div class="arg-title">Двойная гарантия — ваш риск равен нулю</div>
+          <div class="arg-text">Легендариум — единственный университет с лицензией МО РФ и двойной гарантией результата. 30 дней — полный возврат без вопросов. 90 дней — если нет результата, работаем бесплатно, пока не будет. Вы ничем не рискуете.</div>
+        </div>
+      </div>
+      <div class="arg-item">
+        <div class="arg-num">3</div>
+        <div class="arg-body">
+          <div class="arg-title">Первый платёж — через 30 дней</div>
+          <div class="arg-text">Рассрочка Тинькофф без переплат: 3 500 рублей в месяц. И первый платёж только через 30 дней после старта. За это время вы уже сделаете первые деньги — и подпишетесь буквально с заработанного. Это не курс «заплати и надейся». Это система, которая окупается сама.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 56px;">
+      <span class="section-label">Что внутри Легендариума</span>
+      <div class="section-title">Тезисно — <em>самое важное</em></div>
+    </div>
+
+    <div class="features">
+      <div class="feat"><span class="feat-check">✓</span><span>12 факультетов с первого дня — все навыки онлайн-заработка в одном месте</span></div>
+      <div class="feat"><span class="feat-check">✓</span><span>Живой разбор с Андреем каждую неделю — не запись, не куратор, лично</span></div>
+      <div class="feat"><span class="feat-check">✓</span><span>Офлайн-встречи: Москва, СПб, Екатеринбург, Краснодар</span></div>
+      <div class="feat"><span class="feat-check">✓</span><span>Живые наставники, которые сами зарабатывают на этих же навыках</span></div>
+      <div class="feat"><span class="feat-check">✓</span><span>Гарантия трудоустройства через экосистему Легендариума</span></div>
+      <div class="feat"><span class="feat-check">✓</span><span>1000+ выпускников — сообщество людей, которые тянут вверх</span></div>
+      <div class="feat"><span class="feat-check">✓</span><span>5 закрытых бонусных курсов — недоступны нигде за пределами программы</span></div>
+      <div class="feat"><span class="feat-check">✓</span><span>Приоритетный ответ наставника в течение 1 часа — всегда есть кому задать вопрос</span></div>
+      <div class="feat"><span class="feat-check">✓</span><span>Цена зафиксирована при продлении навсегда — платите сейчас по минимуму</span></div>
+      <div class="feat"><span class="feat-check">✓</span><span>Государственная лицензия МО РФ — официальный документ об обучении</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="cta">
+  <div class="cta-label">Следующий шаг</div>
+  <h2 class="cta-title">Готовы выйти из <em>клетки</em>?</h2>
+  <p class="cta-sub">Напишите мне лично — я разберу вашу ситуацию и скажу, с какого из пяти направлений стоит начать именно вам</p>
+  <a href="https://t.me/andreylukin" target="_blank" class="cta-btn">Написать Дяде Андрею в Telegram</a>
+  <p class="cta-note">🔒 Без обязательств · Личная переписка · Я отвечаю сам</p>
+
+  <div style="margin-top: 52px; max-width: 600px; margin-left: auto; margin-right: auto; padding: 32px; background: rgba(200,153,26,.07); border: 1px solid rgba(200,153,26,.2);">
+    <p style="font-family: 'Oswald', sans-serif; font-size: 12px; letter-spacing: .16em; color: var(--gold); text-transform: uppercase; margin-bottom: 14px;">Что будет дальше</p>
+    <p style="font-size: 15px; color: var(--light); line-height: 1.75; margin-bottom: 0;">Вы пишете мне в Telegram. Я отвечаю лично — задаю несколько вопросов о вашей ситуации. После этого говорю, подойдёт ли вам Легендариум, с какого навыка лучше стартовать и что делать в первую неделю. Никакого давления. Никаких скриптов продаж. Просто честный разговор.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">ЛЕГЕНДАРИУМ</div>
+  <div class="f-legal">
+    © 2024 Университет Андрея Лукина · Лицензия МО РФ<br>
+    Все материалы защищены. Использование без разрешения запрещено.
+  </div>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Add fade-in to major blocks
+  document.querySelectorAll('.step-card, .arg-item, .feat, .contrast-col, .secret-box, .highlight-box, .pull-quote').forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
